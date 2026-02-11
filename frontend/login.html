@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Connexion - ARS Bénin">
+    <title>Connexion - ARS Bénin</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <!-- Logo et titre -->
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                        <rect width="48" height="48" rx="8" fill="#0055a4"/>
+                        <path d="M24 12L34 20V28C34 32.4183 30.4183 36 26 36H22C17.5817 36 14 32.4183 14 28V20L24 12Z" stroke="white" stroke-width="2" fill="none"/>
+                        <path d="M24 22V30" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M20 26H28" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h1 class="auth-title">ARS Bénin</h1>
+                <p class="auth-subtitle">Agence de Régulation de la Santé</p>
+            </div>
+
+            <!-- Formulaire de connexion -->
+            <form class="auth-form" id="loginForm" novalidate>
+                <div class="alert alert-danger" id="loginError" style="display: none;">
+                    <span id="errorText"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="form-label required">Adresse email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-input"
+                        placeholder="votre.email@ars.bj"
+                        required
+                        autocomplete="email"
+                    >
+                    <span class="form-error" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label required">Mot de passe</label>
+                    <div class="password-input">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-input"
+                            placeholder="••••••••"
+                            required
+                            autocomplete="current-password"
+                        >
+                        <button type="button" class="password-toggle" id="passwordToggle" aria-label="Afficher le mot de passe">
+                            <svg class="eye-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 4C5 4 1.5 7 1.5 10C1.5 13 5 16 10 16C14.5 16 18.5 13 18.5 10C18.5 7 14.5 4 10 4Z" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            <svg class="eye-off-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" style="display: none;">
+                                <path d="M10 4C5 4 1.5 7 1.5 10C1.5 13 5 16 10 16C14.5 16 18.5 13 18.5 10C18.5 7 14.5 4 10 4Z" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M3 17L17 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <span class="form-error" id="passwordError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-check">
+                        <input type="checkbox" id="remember" name="remember" class="form-check-input">
+                        <span class="form-check-label">Se souvenir de moi</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+                    <span>Se connecter</span>
+                    <svg class="btn-loader" width="16" height="16" viewBox="0 0 16 16" fill="none" style="display: none;">
+                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="2" stroke-opacity="0.25"/>
+                        <path d="M14 8C14 11.3137 11.3137 14 8 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </form>
+
+            <!-- Liens utiles -->
+            <div class="auth-footer">
+                <a href="#" class="auth-link">Mot de passe oublié ?</a>
+            </div>
+
+            <!-- Comptes de démonstration -->
+            <div class="demo-accounts">
+                <p class="demo-title">Comptes de démonstration</p>
+                <div class="demo-list">
+                    <button class="demo-btn" data-role="admin" data-email="admin@ars.bj" data-password="admin123">
+                        <span class="demo-role badge badge-primary">Admin</span>
+                        <span class="demo-email">admin@ars.bj</span>
+                    </button>
+                    <button class="demo-btn" data-role="gestionnaire" data-email="gestionnaire@ars.bj" data-password="gest123">
+                        <span class="demo-role badge badge-success">Gestionnaire</span>
+                        <span class="demo-email">gestionnaire@ars.bj</span>
+                    </button>
+                    <button class="demo-btn" data-role="investigateur" data-email="investigateur@ars.bj" data-password="inv123">
+                        <span class="demo-role badge badge-info">Investigateur</span>
+                        <span class="demo-email">investigateur@ars.bj</span>
+                    </button>
+                    <button class="demo-btn" data-role="coordinateur" data-email="coordinateur@ars.bj" data-password="coord123">
+                        <span class="demo-role badge badge-warning">Coordinateur</span>
+                        <span class="demo-email">coordinateur@ars.bj</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="auth-page-footer">
+            <p>© 2024 ARS Bénin - Tous droits réservés</p>
+            <p class="footer-links">
+                <a href="#">Mentions légales</a>
+                <span>•</span>
+                <a href="#">Politique de confidentialité</a>
+                <span>•</span>
+                <a href="#">Contact</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

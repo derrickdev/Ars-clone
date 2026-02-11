@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Établissements de santé - ARS Evaluation Platform">
+    <title>Établissements - ARS Evaluation Platform</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/facilities.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar injecté par JS -->
+        <div class="content-wrapper">
+            <!-- Header injecté par JS -->
+
+            <main class="main-content">
+                <div class="container">
+                    <!-- Page header -->
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">Établissements de santé</h1>
+                            <p class="page-subtitle">Gestion des établissements de santé évalués</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-outline" id="viewToggle">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                                    <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                                </svg>
+                                Vue grille
+                            </button>
+                            <button class="btn btn-primary" id="addFacilityBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 5v14M5 12h14"/>
+                                </svg>
+                                Nouvel établissement
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filtres -->
+                    <div class="section">
+                        <div class="page-filters">
+                            <div class="filter-group">
+                                <div class="filter-search">
+                                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="11" cy="11" r="8"/><path d="m21 21l-4.35-4.35"/>
+                                    </svg>
+                                    <input type="text" id="searchInput" placeholder="Rechercher un établissement, une ville...">
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <select id="departmentFilter" class="filter-select">
+                                    <option value="">Tous les départements</option>
+                                    <option value="1">Hauts-de-Seine (92)</option>
+                                    <option value="2">Seine-Saint-Denis (93)</option>
+                                    <option value="3">Val-de-Marne (94)</option>
+                                    <option value="4">Yvelines (78)</option>
+                                </select>
+                                <select id="areaFilter" class="filter-select">
+                                    <option value="">Toutes les zones</option>
+                                </select>
+                                <select id="categoryFilter" class="filter-select">
+                                    <option value="">Toutes les catégories</option>
+                                    <option value="EH">Établissement Hospitalier (EH)</option>
+                                    <option value="ESPC">Établissement Privé (ESPC)</option>
+                                </select>
+                                <select id="typeFilter" class="filter-select">
+                                    <option value="">Tous les types</option>
+                                    <option value="public">Public</option>
+                                    <option value="private">Privé</option>
+                                </select>
+                                <select id="statusFilter" class="filter-select">
+                                    <option value="">Tous les statuts</option>
+                                    <option value="evaluated">Évalué</option>
+                                    <option value="pending">En attente</option>
+                                    <option value="critical">Score critique</option>
+                                </select>
+                                <button class="btn btn-outline" id="resetFilters">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M3 12a9 9 0 019-9 9.75 9.75 0 016.74 2.74L21 8M5 19l-2-2m2 2l2-2"/>
+                                    </svg>
+                                    Réinitialiser
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Statistiques rapides -->
+                    <div class="row" style="margin-bottom: var(--spacing-6);">
+                        <div class="col-3">
+                            <div class="stat-card-mini">
+                                <div class="stat-card-mini-icon primary">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M3 21h18M5 21V7l8-4 8 4v14M8 21v-2a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-card-mini-content">
+                                    <div class="stat-card-mini-value" id="totalFacilities">12</div>
+                                    <div class="stat-card-mini-label">Total établissements</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="stat-card-mini">
+                                <div class="stat-card-mini-icon success">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 11.08V12a10 10 0 11-5.93-9.14M22 4L12 14.01l-3-3"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-card-mini-content">
+                                    <div class="stat-card-mini-value" id="publicFacilities">8</div>
+                                    <div class="stat-card-mini-label">Établissements publics</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="stat-card-mini">
+                                <div class="stat-card-mini-icon warning">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-card-mini-content">
+                                    <div class="stat-card-mini-value" id="privateFacilities">4</div>
+                                    <div class="stat-card-mini-label">Établissements privés</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="stat-card-mini">
+                                <div class="stat-card-mini-icon danger">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-card-mini-content">
+                                    <div class="stat-card-mini-value" id="criticalFacilities">2</div>
+                                    <div class="stat-card-mini-label">Scores critiques</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vue grille -->
+                    <div class="facility-grid" id="facilityGrid">
+                        <!-- Rempli par JS -->
+                    </div>
+
+                    <!-- Vue tableau (cachée par défaut) -->
+                    <div class="section" id="facilityTableView" style="display: none;">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Établissement</th>
+                                        <th>Catégorie</th>
+                                        <th>Type</th>
+                                        <th>Ville</th>
+                                        <th>Département</th>
+                                        <th>Zone de santé</th>
+                                        <th>Dernier score</th>
+                                        <th>Dernière évaluation</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="facilitiesTableBody">
+                                    <!-- Rempli par JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination" id="pagination">
+                        <div class="pagination-info">
+                            <span>Affichage de <strong id="showingFrom">1</strong> à <strong id="showingTo">12</strong> sur <strong id="showingTotal">12</strong> établissements</span>
+                        </div>
+                        <div class="pagination-controls">
+                            <button class="btn btn-outline btn-sm" id="prevPage" disabled>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M15 18l-6-6 6-6"/>
+                                </svg>
+                                Précédent
+                            </button>
+                            <div class="pagination-pages" id="paginationPages"></div>
+                            <button class="btn btn-outline btn-sm" id="nextPage" disabled>
+                                Suivant
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 18l6-6-6-6"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <footer class="footer">
+                    <div class="container">
+                        <p>© 2024 ARS Evaluation Platform - Tous droits réservés</p>
+                    </div>
+                </footer>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal détail établissement -->
+    <div class="modal-backdrop" id="facilityModal"></div>
+    <div class="modal" id="facilityModalContent" style="max-width: 700px;">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modalTitle">Détail établissement</h3>
+            <button class="modal-close" id="closeModal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="modal-body" id="facilityModalBody">
+            <!-- Rempli par JS -->
+        </div>
+        <div class="modal-footer" id="facilityModalFooter">
+            <!-- Rempli par JS -->
+        </div>
+    </div>
+
+    <!-- Modal création établissement -->
+    <div class="modal-backdrop" id="createFacilityModal"></div>
+    <div class="modal" id="createFacilityModalContent" style="max-width: 600px;">
+        <div class="modal-header">
+            <h3 class="modal-title">Nouvel établissement</h3>
+            <button class="modal-close" id="closeCreateModal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <form id="facilityForm">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="facilityName" class="form-label required">Nom de l'établissement</label>
+                    <input type="text" id="facilityName" class="form-input" placeholder="Ex: CHU XXX" required>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="facilityCategory" class="form-label required">Catégorie</label>
+                            <select id="facilityCategory" class="form-select" required>
+                                <option value="">Sélectionner...</option>
+                                <option value="EH">Établissement Hospitalier (EH)</option>
+                                <option value="ESPC">Établissement de Santé Privé (ESPC)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="facilityType" class="form-label required">Type</label>
+                            <select id="facilityType" class="form-select" required>
+                                <option value="">Sélectionner...</option>
+                                <option value="true">Public</option>
+                                <option value="false">Privé</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="facilityCode" class="form-label">Code FINESS</label>
+                    <input type="text" id="facilityCode" class="form-input" placeholder="Ex: 920001234">
+                </div>
+                <div class="form-group">
+                    <label for="facilityAddress" class="form-label">Adresse</label>
+                    <input type="text" id="facilityAddress" class="form-input" placeholder="Adresse complète">
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="facilityZip" class="form-label">Code postal</label>
+                            <input type="text" id="facilityZip" class="form-input" placeholder="Ex: 92000">
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="facilityCity" class="form-label required">Ville</label>
+                            <input type="text" id="facilityCity" class="form-input" placeholder="Ex: Nanterre" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="facilityDepartment" class="form-label required">Département</label>
+                            <select id="facilityDepartment" class="form-select" required>
+                                <option value="">Sélectionner...</option>
+                                <option value="1">Hauts-de-Seine</option>
+                                <option value="2">Seine-Saint-Denis</option>
+                                <option value="3">Val-de-Marne</option>
+                                <option value="4">Yvelines</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="facilityArea" class="form-label">Zone de santé</label>
+                            <select id="facilityArea" class="form-select">
+                                <option value="">Sélectionner...</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="facilityPhone" class="form-label">Téléphone</label>
+                            <input type="text" id="facilityPhone" class="form-input" placeholder="Ex: 01 23 45 67 89">
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="facilityEmail" class="form-label">Email</label>
+                            <input type="email" id="facilityEmail" class="form-input" placeholder="contact@example.com">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="facilityCapacity" class="form-label">Capacité (lits)</label>
+                    <input type="number" id="facilityCapacity" class="form-input" placeholder="Ex: 300" min="0">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" id="cancelFacility">Annuler</button>
+                <button type="submit" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
+                        <path d="M17 21v-8H7v8M7 3v5h8"/>
+                    </svg>
+                    Enregistrer
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/navigation.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/facilities.js"></script>
+</body>
+</html>

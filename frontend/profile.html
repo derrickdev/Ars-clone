@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Profil - ARS Evaluation Platform">
+    <title>Profil - ARS Evaluation Platform</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar injecté par JS -->
+        <div class="content-wrapper">
+            <!-- Header injecté par JS -->
+
+            <main class="main-content">
+                <div class="container">
+                    <!-- Page header -->
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">Mon Profil</h1>
+                            <p class="page-subtitle">Gérer vos informations personnelles et préférences</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Colonne principale -->
+                        <div class="col-8">
+                            <!-- Informations personnelles -->
+                            <div class="section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Informations personnelles</h2>
+                                    <button class="btn btn-outline btn-sm" id="editProfileBtn">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                                            <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                        </svg>
+                                        Modifier
+                                    </button>
+                                </div>
+                                <form class="profile-form" id="profileForm">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <div class="form-group">
+                                                <label class="form-label">Prénom</label>
+                                                <input type="text" class="form-input" id="profileFirstname" readonly>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="form-group">
+                                                <label class="form-label">Nom</label>
+                                                <input type="text" class="form-input" id="profileLastname" readonly>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <div class="form-group">
+                                                <label class="form-label">Email</label>
+                                                <input type="email" class="form-input" id="profileEmail" readonly>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="form-group">
+                                                <label class="form-label">Nom d'utilisateur</label>
+                                                <input type="text" class="form-input" id="profileUsername" readonly>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Téléphone</label>
+                                        <input type="tel" class="form-input" id="profilePhone" placeholder="Non renseigné">
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- Changer le mot de passe -->
+                            <div class="section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Sécurité</h2>
+                                </div>
+                                <form id="passwordForm">
+                                    <div class="form-group">
+                                        <label class="form-label">Mot de passe actuel</label>
+                                        <input type="password" class="form-input" id="currentPassword" placeholder="Entrez votre mot de passe actuel">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Nouveau mot de passe</label>
+                                        <input type="password" class="form-input" id="newPassword" placeholder="Au moins 8 caractères">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Confirmer le mot de passe</label>
+                                        <input type="password" class="form-input" id="confirmPassword" placeholder="Confirmez le nouveau mot de passe">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                        </svg>
+                                        Changer le mot de passe
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Préférences -->
+                            <div class="section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Préférences</h2>
+                                </div>
+                                <div class="preferences-list">
+                                    <div class="preference-item">
+                                        <div class="preference-info">
+                                            <div class="preference-label">Notifications par email</div>
+                                            <div class="preference-description">Recevoir les notifications des missions par email</div>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="emailNotif" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="preference-item">
+                                        <div class="preference-info">
+                                            <div class="preference-label">Rappels de mission</div>
+                                            <div class="preference-description">Recevoir un rappel avant la fin d'une mission</div>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="reminderNotif" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="preference-item">
+                                        <div class="preference-info">
+                                            <div class="preference-label">Langue</div>
+                                            <div class="preference-description">Langue de l'interface</div>
+                                        </div>
+                                        <select class="filter-select" id="languageSelect">
+                                            <option value="fr">Français</option>
+                                            <option value="en">English</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Colonne secondaire -->
+                        <div class="col-4">
+                            <!-- Avatar -->
+                            <div class="section">
+                                <div class="profile-avatar-container">
+                                    <div class="profile-avatar" id="profileAvatar">
+                                        <span class="profile-avatar-initials">JD</span>
+                                    </div>
+                                    <div class="profile-avatar-info">
+                                        <div class="profile-avatar-name" id="profileFullName">Jean Dupont</div>
+                                        <div class="profile-avatar-role" id="profileRole">Administrateur</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Statistiques -->
+                            <div class="section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Mes statistiques</h2>
+                                </div>
+                                <div class="profile-stats">
+                                    <div class="profile-stat">
+                                        <div class="profile-stat-value" id="statMissions">0</div>
+                                        <div class="profile-stat-label">Missions</div>
+                                    </div>
+                                    <div class="profile-stat">
+                                        <div class="profile-stat-value" id="statCompleted">0</div>
+                                        <div class="profile-stat-label">Terminées</div>
+                                    </div>
+                                    <div class="profile-stat">
+                                        <div class="profile-stat-value" id="statAvgScore">-</div>
+                                        <div class="profile-stat-label">Score moyen</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Missions récentes -->
+                            <div class="section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Missions récentes</h2>
+                                    <a href="missions.html" class="btn btn-outline btn-sm">Voir tout</a>
+                                </div>
+                                <div class="profile-missions" id="profileMissions">
+                                    <!-- Rempli par JS -->
+                                </div>
+                            </div>
+
+                            <!-- Session -->
+                            <div class="section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Session</h2>
+                                </div>
+                                <div class="session-info">
+                                    <div class="session-row">
+                                        <span class="session-label">Connecté le</span>
+                                        <span class="session-value" id="sessionDate">-</span>
+                                    </div>
+                                    <div class="session-row">
+                                        <span class="session-label">Dernière activité</span>
+                                        <span class="session-value">À l'instant</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-danger btn-block" id="logoutBtn" style="margin-top: var(--spacing-4);">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>
+                                    </svg>
+                                    Déconnexion
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <footer class="footer">
+                    <div class="container">
+                        <p>© 2024 ARS Evaluation Platform - Tous droits réservés</p>
+                    </div>
+                </footer>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/navigation.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

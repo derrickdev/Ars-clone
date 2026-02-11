@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Détail de la mission - ARS Evaluation Platform">
+    <title>Détail mission - ARS Evaluation Platform</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/missions.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar injecté par JS -->
+        <div class="content-wrapper">
+            <!-- Header injecté par JS -->
+
+            <main class="main-content">
+                <div class="container">
+                    <!-- Page header -->
+                    <div class="page-header">
+                        <div>
+                            <div style="display: flex; align-items: center; gap: var(--spacing-3); margin-bottom: var(--spacing-2);">
+                                <a href="missions.html" class="btn btn-outline btn-sm">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M15 18l-6-6 6-6"/>
+                                    </svg>
+                                    Retour
+                                </a>
+                                <span class="badge" id="missionTypeBadge"></span>
+                                <span class="badge" id="missionStatusBadge"></span>
+                            </div>
+                            <h1 class="page-title" id="missionName">Chargement...</h1>
+                            <p class="page-subtitle" id="missionDescription"></p>
+                        </div>
+                        <div class="page-actions" id="missionActions">
+                            <!-- Rempli par JS -->
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Colonne principale -->
+                        <div class="col-8">
+                            <!-- Informations générales -->
+                            <div class="section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Informations générales</h2>
+                                    <button class="btn btn-outline btn-sm" id="editMissionBtn">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                                            <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                        </svg>
+                                        Modifier
+                                    </button>
+                                </div>
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <div class="info-label">Établissement</div>
+                                        <div class="info-value" id="facilityName">-</div>
+                                        <div class="info-sub" id="facilityAddress"></div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-label">Date de début</div>
+                                        <div class="info-value" id="startDate">-</div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-label">Date de fin</div>
+                                        <div class="info-value" id="endDate">-</div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-label">Durée</div>
+                                        <div class="info-value" id="duration">-</div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-label">Formulaire</div>
+                                        <div class="info-value" id="formName">-</div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-label">Créée le</div>
+                                        <div class="info-value" id="createdDate">-</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Progression de l'évaluation -->
+                            <div class="section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Progression de l'évaluation</h2>
+                                </div>
+                                <div class="progress-overview">
+                                    <div class="progress-circle" id="progressCircle">
+                                        <svg viewBox="0 0 100 100">
+                                            <circle cx="50" cy="50" r="45" fill="none" stroke="var(--gray-200)" stroke-width="8"/>
+                                            <circle id="progressCirclePath" cx="50" cy="50" r="45" fill="none" stroke="var(--primary)" stroke-width="8"
+                                                    stroke-dasharray="283" stroke-dashoffset="283" stroke-linecap="round"
+                                                    transform="rotate(-90 50 50)"/>
+                                        </svg>
+                                        <div class="progress-value">
+                                            <span class="progress-number" id="progressNumber">0</span>
+                                            <span class="progress-percent">%</span>
+                                        </div>
+                                    </div>
+                                    <div class="progress-details">
+                                        <div class="progress-stat">
+                                            <span class="progress-stat-label">Score actuel</span>
+                                            <span class="progress-stat-value" id="currentScore">-</span>
+                                        </div>
+                                        <div class="progress-stat">
+                                            <span class="progress-stat-label">Critères évalués</span>
+                                            <span class="progress-stat-value" id="evaluatedCriteria">-</span>
+                                        </div>
+                                        <div class="progress-stat">
+                                            <span class="progress-stat-label">Preuves vérifiées</span>
+                                            <span class="progress-stat-value" id="checkedProofs">-</span>
+                                        </div>
+                                        <div class="progress-stat">
+                                            <span class="progress-stat-label">Temps passé</span>
+                                            <span class="progress-stat-value" id="timeSpent">-</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Progression par domaine -->
+                            <div class="section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Progression par domaine</h2>
+                                </div>
+                                <div class="domains-progress" id="domainsProgress">
+                                    <!-- Rempli par JS -->
+                                </div>
+                            </div>
+
+                            <!-- Historique -->
+                            <div class="section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Historique des actions</h2>
+                                </div>
+                                <div class="timeline" id="missionTimeline">
+                                    <!-- Rempli par JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Colonne latérale -->
+                        <div class="col-4">
+                            <!-- Investigateurs -->
+                            <div class="section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Investigateurs</h2>
+                                    <button class="btn btn-outline btn-sm" id="addInvestigatorBtn">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 5v14M5 12h14"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="investigators-list" id="investigatorsList">
+                                    <!-- Rempli par JS -->
+                                </div>
+                            </div>
+
+                            <!-- Documents -->
+                            <div class="section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Documents</h2>
+                                    <button class="btn btn-outline btn-sm" id="addDocumentBtn">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 5v14M5 12h14"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="documents-list" id="documentsList">
+                                    <div class="empty-state" style="text-align: center; padding: var(--spacing-4); color: var(--text-muted);">
+                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display: block; margin: 0 auto var(--spacing-2);">
+                                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                                            <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+                                        </svg>
+                                        <p style="font-size: var(--text-sm);">Aucun document</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Établissement -->
+                            <div class="section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Établissement</h2>
+                                </div>
+                                <div class="facility-mini-card" id="facilityMiniCard">
+                                    <!-- Rempli par JS -->
+                                </div>
+                            </div>
+
+                            <!-- Actions rapides -->
+                            <div class="section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Actions rapides</h2>
+                                </div>
+                                <div class="quick-actions-list">
+                                    <button class="quick-action-btn" id="startEvalBtn">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                                            <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                        </svg>
+                                        <span>Commencer l'évaluation</span>
+                                    </button>
+                                    <button class="quick-action-btn" id="sendReminderBtn">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                        </svg>
+                                        <span>Envoyer un rappel</span>
+                                    </button>
+                                    <button class="quick-action-btn" id="duplicateMissionBtn">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="9" y="9" width="13" height="13" rx="2"/>
+                                            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                                        </svg>
+                                        <span>Dupliquer la mission</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <footer class="footer">
+                    <div class="container">
+                        <p>© 2024 ARS Evaluation Platform - Tous droits réservés</p>
+                    </div>
+                </footer>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/navigation.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/mission-detail.js"></script>
+</body>
+</html>

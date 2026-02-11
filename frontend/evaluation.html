@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Évaluation - ARS Evaluation Platform">
+    <title>Évaluation - ARS Evaluation Platform</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/evaluation.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar injecté par JS -->
+        <div class="content-wrapper">
+            <!-- Header injecté par JS -->
+
+            <main class="main-content">
+                <div class="evaluation-container">
+                    <!-- Sidebar d'évaluation -->
+                    <aside class="evaluation-sidebar">
+                        <div class="evaluation-sidebar-header">
+                            <h2 class="evaluation-sidebar-title">Critères d'évaluation</h2>
+                            <a href="mission-detail.html?id=1" class="btn btn-outline btn-sm">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M15 18l-6-6 6-6"/>
+                                </svg>
+                                Retour
+                            </a>
+                        </div>
+
+                        <!-- Mission info -->
+                        <div class="evaluation-mission-info">
+                            <div class="mission-mini-title" id="missionName">Chargement...</div>
+                            <div class="mission-mini-facility" id="missionFacility">-</div>
+                            <div class="mission-mini-progress">
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar" id="missionProgressBar" style="width: 0%"></div>
+                                </div>
+                                <div class="mission-mini-progress-text">
+                                    <span id="missionProgressText">0%</span> complété
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Arborescence des domaines -->
+                        <div class="evaluation-tree" id="evaluationTree">
+                            <!-- Rempli par JS -->
+                        </div>
+                    </aside>
+
+                    <!-- Contenu d'évaluation -->
+                    <div class="evaluation-content">
+                        <!-- Header d'évaluation -->
+                        <div class="evaluation-header">
+                            <div class="evaluation-header-left">
+                                <div class="breadcrumb">
+                                    <a href="#" class="breadcrumb-item">Tableau de bord</a>
+                                    <span class="breadcrumb-separator">/</span>
+                                    <a href="mission-detail.html?id=1" class="breadcrumb-item">Mission</a>
+                                    <span class="breadcrumb-separator">/</span>
+                                    <span class="breadcrumb-item active">Évaluation</span>
+                                </div>
+                                <h1 class="evaluation-title" id="currentDomainTitle">Gestion et organisation</h1>
+                                <p class="evaluation-description" id="currentDomainDescription">
+                                    Organisation interne, gouvernance, management
+                                </p>
+                            </div>
+                            <div class="evaluation-header-right">
+                                <div class="evaluation-score-summary">
+                                    <div class="score-summary-value" id="currentScore">0.0</div>
+                                    <div class="score-summary-max">/ 4</div>
+                                </div>
+                                <button class="btn btn-success" id="saveEvaluationBtn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
+                                        <path d="M17 21v-8H7v8M7 3v5h8"/>
+                                    </svg>
+                                    Sauvegarder
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Alertes d'évaluation -->
+                        <div class="evaluation-alerts" id="evaluationAlerts">
+                            <div class="alert alert-info">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+                                </svg>
+                                <span>Cochez toutes les preuves vérifiées pour chaque critère. Le score sera calculé automatiquement.</span>
+                            </div>
+                        </div>
+
+                        <!-- Liste des critères -->
+                        <div class="criteria-list" id="criteriaList">
+                            <!-- Rempli par JS -->
+                        </div>
+
+                        <!-- Pied d'évaluation -->
+                        <div class="evaluation-footer">
+                            <div class="evaluation-footer-stats">
+                                <div class="footer-stat">
+                                    <span class="footer-stat-label">Critères évalués</span>
+                                    <span class="footer-stat-value" id="evaluatedCriteria">0/12</span>
+                                </div>
+                                <div class="footer-stat">
+                                    <span class="footer-stat-label">Preuves vérifiées</span>
+                                    <span class="footer-stat-value" id="checkedProofs">0/25</span>
+                                </div>
+                                <div class="footer-stat">
+                                    <span class="footer-stat-label">Score estimé</span>
+                                    <span class="footer-stat-value" id="estimatedScore">0.0/4</span>
+                                </div>
+                            </div>
+                            <div class="evaluation-footer-actions">
+                                <button class="btn btn-outline" id="saveDraftBtn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
+                                    </svg>
+                                    Brouillon
+                                </button>
+                                <button class="btn btn-outline" id="nextCriteriaBtn">
+                                    Critère suivant
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 18l6-6-6-6"/>
+                                    </svg>
+                                </button>
+                                <button class="btn btn-primary" id="submitEvaluationBtn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 11.08V12a10 10 0 11-5.93-9.14M22 4L12 14.01l-3-3"/>
+                                    </svg>
+                                    Soumettre l'évaluation
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal de confirmation de soumission -->
+    <div class="modal-backdrop" id="submitModal"></div>
+    <div class="modal" id="submitModalContent" style="max-width: 500px;">
+        <div class="modal-header">
+            <h3 class="modal-title">Confirmer la soumission</h3>
+            <button class="modal-close" id="closeSubmitModal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="submit-summary">
+                <div class="submit-summary-row">
+                    <span>Critères évalués</span>
+                    <strong id="submitEvaluatedCriteria">0/12</strong>
+                </div>
+                <div class="submit-summary-row">
+                    <span>Score final</span>
+                    <strong id="submitFinalScore" class="score-success">0.0/4</strong>
+                </div>
+                <div class="submit-summary-row">
+                    <span>Niveau de conformité</span>
+                    <strong id="submitLevel">-</strong>
+                </div>
+            </div>
+            <div class="alert alert-warning" style="margin-top: var(--spacing-4);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <span>Une fois soumise, l'évaluation ne pourra plus être modifiée.</span>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" id="cancelSubmit">Annuler</button>
+            <button class="btn btn-success" id="confirmSubmit">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14M22 4L12 14.01l-3-3"/>
+                </svg>
+                Confirmer la soumission
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/navigation.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/evaluation.js"></script>
+</body>
+</html>

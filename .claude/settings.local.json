@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(if:*)",
+      "Bash(then mv \"C:/Users/Jessica/Desktop/Derrick/Ars-Clone/js/data.js\" \"C:/Users/Jessica/Desktop/Derrick/Ars-Clone/frontend/js/data.js\")",
+      "Bash(else echo \"File not found\")",
+      "Bash(fi)"
+    ]
+  }
+}

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Missions - ARS Evaluation Platform">
+    <title>Missions - ARS Evaluation Platform</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/missions.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar injecté par JS -->
+        <div class="content-wrapper">
+            <!-- Header injecté par JS -->
+
+            <main class="main-content">
+                <div class="container">
+                    <!-- Page header -->
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">Missions</h1>
+                            <p class="page-subtitle">Gestion des missions d'évaluation et de contrôle</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-outline" id="exportBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                                </svg>
+                                Exporter
+                            </button>
+                            <button class="btn btn-primary" id="createMissionBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 5v14M5 12h14"/>
+                                </svg>
+                                Nouvelle mission
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filtres -->
+                    <div class="section">
+                        <div class="page-filters">
+                            <div class="filter-group">
+                                <div class="filter-search">
+                                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                                    </svg>
+                                    <input type="text" id="searchInput" placeholder="Rechercher une mission, un établissement...">
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <select id="statusFilter" class="filter-select">
+                                    <option value="">Tous les statuts</option>
+                                    <option value="PLANNED">Planifiées</option>
+                                    <option value="RUNNING">En cours</option>
+                                    <option value="COMPLETED">Terminées</option>
+                                    <option value="CANCELED">Annulées</option>
+                                    <option value="ABORTED">Abandonnées</option>
+                                </select>
+                                <select id="typeFilter" class="filter-select">
+                                    <option value="">Tous les types</option>
+                                    <option value="EVALUATION">Évaluation</option>
+                                    <option value="CONTROL">Contrôle</option>
+                                    <option value="AUTO_EVALUATION">Auto-évaluation</option>
+                                </select>
+                                <select id="facilityFilter" class="filter-select">
+                                    <option value="">Tous les établissements</option>
+                                </select>
+                                <select id="departmentFilter" class="filter-select">
+                                    <option value="">Tous les départements</option>
+                                    <option value="1">Hauts-de-Seine</option>
+                                    <option value="2">Seine-Saint-Denis</option>
+                                    <option value="3">Val-de-Marne</option>
+                                    <option value="4">Yvelines</option>
+                                </select>
+                                <button class="btn btn-outline" id="resetFilters">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M3 12a9 9 0 019-9 9.75 9.75 0 016.74 2.74L21 8M5 19l-2-2m2 2l2-2"/>
+                                    </svg>
+                                    Réinitialiser
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Statistiques rapides -->
+                    <div class="row" style="margin-bottom: var(--spacing-6);">
+                        <div class="col-2">
+                            <div class="stat-item" data-status="">
+                                <div class="stat-item-number" id="totalCount">18</div>
+                                <div class="stat-item-label">Total</div>
+                            </div>
+                        </div>
+                        <div class="col-2">
+                            <div class="stat-item" data-status="PLANNED">
+                                <div class="stat-item-number" id="plannedCount">6</div>
+                                <div class="stat-item-label">Planifiées</div>
+                            </div>
+                        </div>
+                        <div class="col-2">
+                            <div class="stat-item" data-status="RUNNING">
+                                <div class="stat-item-number" id="runningCount">5</div>
+                                <div class="stat-item-label">En cours</div>
+                            </div>
+                        </div>
+                        <div class="col-2">
+                            <div class="stat-item" data-status="COMPLETED">
+                                <div class="stat-item-number" id="completedCount">5</div>
+                                <div class="stat-item-label">Terminées</div>
+                            </div>
+                        </div>
+                        <div class="col-2">
+                            <div class="stat-item" data-status="CANCELED">
+                                <div class="stat-item-number" id="canceledCount">1</div>
+                                <div class="stat-item-label">Annulées</div>
+                            </div>
+                        </div>
+                        <div class="col-2">
+                            <div class="stat-item" data-status="ABORTED">
+                                <div class="stat-item-number" id="abortedCount">1</div>
+                                <div class="stat-item-label">Abandonnées</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tableau des missions -->
+                    <div class="section">
+                        <div class="table-container">
+                            <table class="table" id="missionsTable">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <label class="form-check">
+                                                <input type="checkbox" id="selectAll">
+                                            </label>
+                                        </th>
+                                        <th>
+                                            <button class="sort-btn" data-sort="name">Mission</button>
+                                        </th>
+                                        <th>
+                                            <button class="sort-btn" data-sort="facility">Établissement</button>
+                                        </th>
+                                        <th>
+                                            <button class="sort-btn" data-sort="type">Type</button>
+                                        </th>
+                                        <th>
+                                            <button class="sort-btn" data-sort="status">Statut</button>
+                                        </th>
+                                        <th>
+                                            <button class="sort-btn" data-sort="dates">Dates</button>
+                                        </th>
+                                        <th>
+                                            <button class="sort-btn" data-sort="progress">Progression</button>
+                                        </th>
+                                        <th>Investigateurs</th>
+                                        <th class="actions-col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="missionsTableBody">
+                                    <!-- Rempli par JS -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pagination -->
+                        <div class="pagination" id="pagination">
+                            <div class="pagination-info">
+                                <span>Affichage de <strong id="showingFrom">1</strong> à <strong id="showingTo">10</strong> sur <strong id="showingTotal">18</strong> missions</span>
+                            </div>
+                            <div class="pagination-controls">
+                                <button class="btn btn-outline btn-sm" id="prevPage" disabled>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M15 18l-6-6 6-6"/>
+                                    </svg>
+                                    Précédent
+                                </button>
+                                <div class="pagination-pages" id="paginationPages">
+                                    <!-- Généré par JS -->
+                                </div>
+                                <button class="btn btn-outline btn-sm" id="nextPage">
+                                    Suivant
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 18l6-6-6-6"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Actions groupées -->
+                        <div class="bulk-actions" id="bulkActions" style="display: none;">
+                            <span><strong id="selectedCount">0</strong> mission(s) sélectionnée(s)</span>
+                            <div class="bulk-actions-buttons">
+                                <button class="btn btn-outline btn-sm" id="bulkExport">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                                    </svg>
+                                    Exporter
+                                </button>
+                                <button class="btn btn-outline btn-sm" id="bulkStatus">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                                    </svg>
+                                    Modifier statut
+                                </button>
+                                <button class="btn btn-danger btn-sm" id="bulkDelete">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                                    </svg>
+                                    Supprimer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <footer class="footer">
+                    <div class="container">
+                        <p>© 2024 ARS Evaluation Platform - Tous droits réservés</p>
+                    </div>
+                </footer>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal de création de mission -->
+    <div class="modal-backdrop" id="missionModal"></div>
+    <div class="modal" id="missionModalContent">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modalTitle">Nouvelle mission</h3>
+            <button class="modal-close" id="closeModal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <form id="missionForm">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="missionName" class="form-label required">Nom de la mission</label>
+                    <input type="text" id="missionName" class="form-input" placeholder="Ex: Évaluation QSS 2024" required>
+                </div>
+                <div class="form-group">
+                    <label for="missionDescription" class="form-label">Description</label>
+                    <textarea id="missionDescription" class="form-textarea" placeholder="Description de la mission..."></textarea>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="missionType" class="form-label required">Type de mission</label>
+                            <select id="missionType" class="form-select" required>
+                                <option value="">Sélectionner...</option>
+                                <option value="EVALUATION">Évaluation</option>
+                                <option value="CONTROL">Contrôle</option>
+                                <option value="AUTO_EVALUATION">Auto-évaluation</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="missionFacility" class="form-label required">Établissement</label>
+                            <select id="missionFacility" class="form-select" required>
+                                <option value="">Sélectionner...</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="missionStart" class="form-label required">Date de début</label>
+                            <input type="date" id="missionStart" class="form-input" required>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="missionEnd" class="form-label required">Date de fin</label>
+                            <input type="date" id="missionEnd" class="form-input" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="missionInvestigators" class="form-label">Investigateurs</label>
+                    <select id="missionInvestigators" class="form-select" multiple>
+                        <!-- Rempli par JS -->
+                    </select>
+                    <span class="form-hint">Maintenez Ctrl pour sélectionner plusieurs investigateurs</span>
+                </div>
+                <div class="form-group">
+                    <label for="missionForm" class="form-label">Formulaire d'évaluation</label>
+                    <select id="missionForm" class="form-select">
+                        <option value="">Sélectionner...</option>
+                        <option value="1">QSS 2024 - Qualité et Sécurité des Soins</option>
+                        <option value="2">Hygiène et prévention des IAS</option>
+                        <option value="3">Gestion du médicament</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" id="cancelMission">Annuler</button>
+                <button type="submit" class="btn btn-primary" id="saveMission">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
+                        <path d="M17 21v-8H7v8M7 3v5h8"/>
+                    </svg>
+                    Enregistrer
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/navigation.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/missions.js"></script>
+</body>
+</html>
